@@ -53,22 +53,26 @@ p {margin:0}
 #no {background:#38272cec; border:1px solid #ffede866; padding:0 18px; user-select:none}
 .stage > #no {position:absolute; z-index:2}
 #mail .card {padding:26px 16px; background:radial-gradient(ellipse at center,#74394888,#20101499)}
-#open {display:block; position:relative; width:min(220px,100%); height:146px; margin:65px auto 25px; padding:0; border-radius:8px; background:#efad9d; box-shadow:0 15px 25px #240a1480,0 0 38px #ffae8266; perspective:650px; animation:envFloat 3.4s ease-in-out infinite}
-@keyframes envFloat {50% {transform:translateY(-6px) rotate(-1deg)}}
+#open {display:block; position:relative; width:min(264px,100%); height:174px; margin:28px auto 22px; padding:0; border-radius:2px; background:radial-gradient(ellipse at 8% 77%,#94552338,transparent 28%),linear-gradient(115deg,#edd9b4,#dec092 52%,#c8a472); box-shadow:inset 0 0 24px rgba(68,38,16,.42),0 18px 34px rgba(10,5,3,.65); perspective:650px; transform:rotate(-4deg); animation:envFloat 4s ease-in-out infinite}
+@keyframes envFloat {50% {transform:translateY(-4px) rotate(-3deg)}}
 #open > * {position:absolute; pointer-events:none}
-.peek {inset:-41px 6% 12px; padding-top:5px; border-radius:8px; background:linear-gradient(#fff9ed,#ffd5d3); color:#932343; font:700 23px/1.4 var(--script); outline:1px dashed #d59875; outline-offset:-5px; transform:rotate(-3deg); transition:transform .38s ease-out}
-.pocket {inset:0; border:1px solid #f4bf99; border-radius:8px; background:linear-gradient(34deg,#ffe7c9 49%,#ce9171 50%,transparent 51%) left bottom/51% 100% no-repeat,linear-gradient(-34deg,#ffebd0 49%,#ce9171 50%,transparent 51%) right bottom/51% 100% no-repeat,#f8d5b6}
-.pocket::after {content:''; position:absolute; inset:0; border-radius:inherit; clip-path:polygon(0 100%,50% 42%,100% 100%); background:linear-gradient(#e9ae90,#fff3db)}
-.flap {inset:0 0 36%; filter:drop-shadow(0 3px 2px #9e523c55); transform-origin:top; transition:transform .38s}
-.flap::before {content:''; display:block; height:100%; border-radius:8px; background:linear-gradient(#fff9ea,#ffd5b9); clip-path:polygon(0 0,100% 0,52% 98%,48% 98%)}
-.ribbon {inset:45% 0; background:linear-gradient(#9c1238,#ff7e92 20%,#dc294f 48%,#920b32 90%,#e45568); box-shadow:0 2px 3px #91264055}
-.bow {width:64%; left:18%; top:25%; filter:drop-shadow(0 4px 3px #74162766)}
-.seal {inset:0; margin:auto; display:grid; place-items:center; width:42px; height:42px; border-radius:48% 54% 46% 53%; background:radial-gradient(circle at 32% 17%,#ff9d99,#cc2042 37%,#870d2b 78%,#ec5063); border:3px double #f68379; color:#ffdfae; font:24px Georgia,serif; text-shadow:0 2px 2px #7d071d; box-shadow:inset 0 0 5px #700720,0 4px 6px #65102b99; animation:beat 1.6s infinite}
-.glint {color:var(--gold); text-shadow:0 0 10px #ffbc80; font-size:21px; top:-26px; right:-9px; animation:twinkle 1.4s infinite alternate}
-.glint:last-child {top:auto; bottom:3px; right:auto; left:-14px; animation-delay:-1s}
+.pocket {inset:0; filter:drop-shadow(0 -1px 1px #603a21aa)}
+.pocket::before,.flap::before {content:''; position:absolute; inset:0; box-shadow:inset 0 0 24px #44261069}
+.pocket::before {clip-path:polygon(0 100%,50% 42%,100% 100%); background:radial-gradient(ellipse at 85% 90%,#af692326,transparent 37%),linear-gradient(125deg,#c8a472,#f0dab1 60%,#dec092)}
+.flap {inset:0 0 43%; filter:drop-shadow(0 3px 2px #49231199); transform-origin:top; transition:transform .38s}
+.flap::before {clip-path:polygon(0 0,100% 0,51% 99%,49% 99%); background:radial-gradient(ellipse at 75% 24%,#99562130,transparent 22%),radial-gradient(ellipse at 20% 0,#99633633,transparent 30%),linear-gradient(150deg,#edd9b4,#ecd3a5 53%,#c8a472)}
+.ink {position:absolute; color:#57331f; opacity:.85; font:700 23px/1.1 var(--script); transform:rotate(-4deg)}
+.flap .ink {top:8px; left:13%}
+.sender {bottom:12px; right:9%; font-size:25px}
+.grain {inset:0; width:100%; height:100%; mix-blend-mode:multiply; opacity:.32; transition:opacity .2s}
+.sprig {left:39%; top:9%; width:48%; height:65%; filter:drop-shadow(1px 2px 1px #48210e66)}
+.seal {inset:0; margin:auto; display:grid; place-items:center; width:50px; height:50px; border-radius:47% 53% 51% 49% / 52% 48% 52% 48%; background:radial-gradient(ellipse at 24% 15%,#ffd4ba 0%,#b82838 8%,#7a1320 49%,#4a0912 79%,#a92337); box-shadow:inset 1px 2px 2px #ffbba580,inset -2px -3px 2px #320008,1px 4px 4px #39130899; animation:beat 2.8s infinite}
+.seal::before {content:'♥'; width:39px; height:38px; border-radius:50% 47% 49% 53%; background:linear-gradient(145deg,#68101c,#9a2231); box-shadow:inset 1px 3px 4px #35040c,0 2px 1px #f997855c; font:26px/39px Georgia,serif; color:#861522; text-shadow:-1px -1px 1px #f88075,1px 2px 2px #37020c}
+.seal::after {content:''; position:absolute; inset:2px 5px 5px 3px; border-radius:50%; border-top:1px solid #ffd8ac99; transform:rotate(-33deg)}
+#open.opening .grain {opacity:0}
 @keyframes beat {35%,55% {scale:1.12} 45%,70% {scale:1}}
 #open.opening .flap {transform:rotateX(175deg)}
-#open.opening .peek {transform:translateY(-38px) rotate(2deg)}
+
 #open.opening {animation:pop .38s}
 @keyframes pop {50% {transform:scale(1.09)}}
 #letter {padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -113,24 +117,22 @@ footer {margin-top:16px; color:#9c2649; font:700 clamp(21px,6vw,27px)/1.3 var(--
       <div class="tag">♡ You said yes! ♡</div>
       <h2>There’s a little something<br>on your seat…</h2>
       <button id="open" aria-label="Open your Christmas letter">
-        <span class="peek">For D'Eloria ✨</span>
-        <span class="pocket"></span><span class="flap"></span><span class="ribbon"></span>
-        <svg class="bow" viewBox="0 0 140 92" aria-hidden="true">
-          <defs>
-            <linearGradient id="satin" x2="0" y2="1">
-              <stop stop-color="#940d33"/><stop offset=".24" stop-color="#ff8794"/><stop offset=".52" stop-color="#d7254c"/><stop offset="1" stop-color="#830622"/>
-            </linearGradient>
-            <g id="loop">
-              <path fill="url(#satin)" d="M70 36Q57 74 20 87l6-15-15-4Q45 64 65 33Z"/>
-              <path fill="url(#satin)" d="M70 36C34 8 12-5 6 19S2 67 70 40Z"/>
-              <path fill="#8a0c30" d="M61 37Q5 21 9 42Q15 53 61 37"/>
-              <path fill="none" stroke="#ffafaa" d="M8 22Q11-5 59 31"/>
-            </g>
-          </defs>
-          <use href="#loop"/><use href="#loop" transform="translate(140 0) scale(-1 1)"/>
+        <span class="pocket"></span>
+        <span class="flap"><span class="ink">For D'Eloria</span></span>
+        <span class="ink sender">— Vinh</span>
+        <svg class="grain" aria-hidden="true">
+          <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+          <rect width="100%" height="100%" filter="url(#paper)"/>
         </svg>
-        <span class="seal">♥</span>
-        <span class="glint" aria-hidden="true">✦</span><span class="glint" aria-hidden="true">✦</span>
+        <svg class="sprig" viewBox="0 0 126 113" aria-hidden="true">
+          <path d="M4 105Q62 32 99 20M61 46L72 14M73 36L108 37" fill="none" stroke="#70502b" stroke-width="1.6"/>
+          <path fill="#656034" d="M62 44Q53 25 73 9Q74 29 62 44M76 36Q99 27 115 41Q87 43 76 36M49 56Q64 46 84 55Q63 61 49 56M93 24L83 17L96 19L104 28Z"/>
+          <path d="M96 21Q111 3 122 7Q115 30 96 21" fill="#8c2932"/>
+          <path fill="#6c1421" d="M94 23Q87 4 103 5L111 2L119 10Q112 24 94 23"/>
+          <path fill="#b4484b" d="M94 20Q91 7 99 5Q104 13 116 6Q106 20 94 20"/>
+          <path fill="none" stroke="#e28e78" d="M95 16Q106 15 113 7M98 6Q106 3 111 8"/>
+        </svg>
+        <span class="seal" aria-hidden="true"></span>
       </button>
       <p>Tap the heart to open your letter</p>
     </div>
@@ -142,7 +144,7 @@ footer {margin-top:16px; color:#9c2649; font:700 clamp(21px,6vw,27px)/1.3 var(--
       <p>I have a tiny confession. I’d already picked out my favorite gift before you tapped yes.</p>
       <p>It’s you. Especially that little smile I hope you’re wearing right now.</p>
       <p>Someday, when we’re old and still stealing sips of each other’s coffee, I’ll still save you the seat by the window.</p>
-      <footer>— Yours always ❤️<span class="pair" aria-hidden="true"><img src="assets/him-waiting.jpg" alt=""><span>❤️</span><img src="assets/her.jpg" alt=""></span></footer>
+      <footer>— Yours always, Vinh ❤️<span class="pair" aria-hidden="true"><img src="assets/him-waiting.jpg" alt=""><span>❤️</span><img src="assets/her.jpg" alt=""></span></footer>
     </article>
   </section>
   <button class="pill" id="toggle" aria-controls="note" aria-expanded="true" hidden>See photo ✨</button>
