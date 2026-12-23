@@ -53,13 +53,23 @@ p {margin:0}
 #no {background:#38272cec; border:1px solid #ffede866; padding:0 18px; user-select:none}
 .stage > #no {position:absolute; z-index:2}
 #mail .card {padding:26px 16px; background:radial-gradient(ellipse at center,#74394888,#20101499)}
-#open {display:block; position:relative; width:184px; height:118px; margin:36px auto 22px; border-radius:9px; background:linear-gradient(32deg,#fff3de 49%,transparent 50%),linear-gradient(-32deg,#ffead6 49%,#ffb9c6 50%); box-shadow:0 12px 28px #13081177; perspective:550px}
-#open::before {content:''; position:absolute; inset:0 0 34%; background:linear-gradient(#fff8f0,#f6cfb5); clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; border-radius:9px; transition:transform .38s,background .38s}
-#open::after {content:''; position:absolute; inset:0; background:linear-gradient(90deg,#9b173e,#ee5270,#a21e3e) center/10px 100% no-repeat,linear-gradient(#9b173e,#ee5270,#a21e3e) center/100% 9px no-repeat}
-.seal {position:absolute; inset:0; margin:auto; z-index:1; display:grid; place-items:center; width:44px; height:44px; background:#b42143; border:3px double #f48489; border-radius:50%; box-shadow:0 3px 8px #63112a88; animation:beat 1.6s infinite}
+#open {display:block; position:relative; width:min(220px,100%); height:146px; margin:65px auto 25px; padding:0; border-radius:8px; background:#efad9d; box-shadow:0 15px 25px #240a1480,0 0 38px #ffae8266; perspective:650px; animation:envFloat 3.4s ease-in-out infinite}
+@keyframes envFloat {50% {transform:translateY(-6px) rotate(-1deg)}}
+#open > * {position:absolute; pointer-events:none}
+.peek {inset:-41px 6% 12px; padding-top:5px; border-radius:8px; background:linear-gradient(#fff9ed,#ffd5d3); color:#932343; font:700 23px/1.4 var(--script); outline:1px dashed #d59875; outline-offset:-5px; transform:rotate(-3deg); transition:transform .38s ease-out}
+.pocket {inset:0; border:1px solid #f4bf99; border-radius:8px; background:linear-gradient(34deg,#ffe7c9 49%,#ce9171 50%,transparent 51%) left bottom/51% 100% no-repeat,linear-gradient(-34deg,#ffebd0 49%,#ce9171 50%,transparent 51%) right bottom/51% 100% no-repeat,#f8d5b6}
+.pocket::after {content:''; position:absolute; inset:0; border-radius:inherit; clip-path:polygon(0 100%,50% 42%,100% 100%); background:linear-gradient(#e9ae90,#fff3db)}
+.flap {inset:0 0 36%; filter:drop-shadow(0 3px 2px #9e523c55); transform-origin:top; transition:transform .38s}
+.flap::before {content:''; display:block; height:100%; border-radius:8px; background:linear-gradient(#fff9ea,#ffd5b9); clip-path:polygon(0 0,100% 0,52% 98%,48% 98%)}
+.ribbon {inset:45% 0; background:linear-gradient(#9c1238,#ff7e92 20%,#dc294f 48%,#920b32 90%,#e45568); box-shadow:0 2px 3px #91264055}
+.bow {width:64%; left:18%; top:25%; filter:drop-shadow(0 4px 3px #74162766)}
+.seal {inset:0; margin:auto; display:grid; place-items:center; width:42px; height:42px; border-radius:48% 54% 46% 53%; background:radial-gradient(circle at 32% 17%,#ff9d99,#cc2042 37%,#870d2b 78%,#ec5063); border:3px double #f68379; color:#ffdfae; font:24px Georgia,serif; text-shadow:0 2px 2px #7d071d; box-shadow:inset 0 0 5px #700720,0 4px 6px #65102b99; animation:beat 1.6s infinite}
+.glint {color:var(--gold); text-shadow:0 0 10px #ffbc80; font-size:21px; top:-26px; right:-9px; animation:twinkle 1.4s infinite alternate}
+.glint:last-child {top:auto; bottom:3px; right:auto; left:-14px; animation-delay:-1s}
 @keyframes beat {35%,55% {scale:1.12} 45%,70% {scale:1}}
-#open.opening::before {transform:rotateX(170deg); background:#ffb9c6}
-.opening {animation:pop .38s}
+#open.opening .flap {transform:rotateX(175deg)}
+#open.opening .peek {transform:translateY(-38px) rotate(2deg)}
+#open.opening {animation:pop .38s}
 @keyframes pop {50% {transform:scale(1.09)}}
 #letter {padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 #note {background:linear-gradient(135deg,#fff8f0f5,#ffe1e6ed); color:#5e2a37; padding:20px 7%; text-align:left; border-radius:22px; outline:1px dashed #b64e685c; outline-offset:-7px}
@@ -84,7 +94,7 @@ footer {margin-top:16px; color:#9c2649; font:700 clamp(21px,6vw,27px)/1.3 var(--
   <img class="scene" id="together" src="assets/together.jpg" alt="" >
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <audio id="song" src="assets/song.mp3" loop autoplay preload="auto"></audio>
+  <audio id="song" src="assets/song.mp3" loop autoplay playsinline preload="auto"></audio>
   <button class="pill" id="music">♪ Play</button>
   <section class="view" id="ask">
     <div class="card">
@@ -102,7 +112,26 @@ footer {margin-top:16px; color:#9c2649; font:700 clamp(21px,6vw,27px)/1.3 var(--
     <div class="card">
       <div class="tag">♡ You said yes! ♡</div>
       <h2>There’s a little something<br>on your seat…</h2>
-      <button id="open" aria-label="Open your Christmas letter"><span class="seal">❤️</span></button>
+      <button id="open" aria-label="Open your Christmas letter">
+        <span class="peek">For D'Eloria ✨</span>
+        <span class="pocket"></span><span class="flap"></span><span class="ribbon"></span>
+        <svg class="bow" viewBox="0 0 140 92" aria-hidden="true">
+          <defs>
+            <linearGradient id="satin" x2="0" y2="1">
+              <stop stop-color="#940d33"/><stop offset=".24" stop-color="#ff8794"/><stop offset=".52" stop-color="#d7254c"/><stop offset="1" stop-color="#830622"/>
+            </linearGradient>
+            <g id="loop">
+              <path fill="url(#satin)" d="M70 36Q57 74 20 87l6-15-15-4Q45 64 65 33Z"/>
+              <path fill="url(#satin)" d="M70 36C34 8 12-5 6 19S2 67 70 40Z"/>
+              <path fill="#8a0c30" d="M61 37Q5 21 9 42Q15 53 61 37"/>
+              <path fill="none" stroke="#ffafaa" d="M8 22Q11-5 59 31"/>
+            </g>
+          </defs>
+          <use href="#loop"/><use href="#loop" transform="translate(140 0) scale(-1 1)"/>
+        </svg>
+        <span class="seal">♥</span>
+        <span class="glint" aria-hidden="true">✦</span><span class="glint" aria-hidden="true">✦</span>
+      </button>
       <p>Tap the heart to open your letter</p>
     </div>
   </section>
@@ -123,18 +152,22 @@ const $ = id => document.getElementById(id);
 const stage = $('stage'), no = $('no'), yes = $('yes'), song = $('song');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pausedByUser = false;
-function play() {
-  if (!pausedByUser && song.paused) song.play().catch(() => { $('music').textContent = '♪ Play'; });
+const gestures = ['pointerdown','touchstart','touchend','click'];
+function play(force = false) {
+  if (force) pausedByUser = false;
+  if (pausedByUser || !song.paused) return;
+  song.play().then(() => { $('music').textContent = '♪ Pause'; })
+    .catch(() => { $('music').textContent = '♪ Play'; });
 }
 function unlock(event) {
   if (!event.target.closest('#music')) play();
 }
-for (const type of ['pointerdown','touchstart','click']) {
+for (const type of gestures) {
   window.addEventListener(type, unlock, {passive:true});
 }
 song.onplaying = () => {
   $('music').textContent = '♪ Pause';
-  for (const type of ['pointerdown','touchstart','click']) window.removeEventListener(type, unlock);
+  for (const type of gestures) window.removeEventListener(type, unlock);
 };
 song.onpause = () => { $('music').textContent = '♪ Play'; };
 $('music').onclick = () => {
@@ -162,7 +195,8 @@ function sparkle(target, count) {
 }
 const teases = ['What if I add a forehead kiss?', 'Two kisses and my warmest hoodie?', 'Even the snowflakes are rooting for us.', 'That little No is getting shy…'];
 let tries = 0;
-function dodge() {
+function dodge(event) {
+  if (event?.type === 'click') play(true);
   const old = no.getBoundingClientRect();
   sparkle(no,1);
   $('tease').textContent = teases[tries++ % teases.length];
@@ -177,7 +211,7 @@ function dodge() {
 no.onpointerenter = event => { if (event.pointerType === 'mouse') dodge(); };
 no.onclick = dodge;
 yes.onclick = () => {
-  play();
+  play(true);
   no.remove();
   $('ask').hidden = true;
   $('mail').hidden = false;
@@ -186,7 +220,7 @@ yes.onclick = () => {
 $('open').onclick = () => {
   const envelope = $('open');
   envelope.disabled = true;
-  play();
+  play(true);
   sparkle(envelope,16);
   envelope.classList.add('opening');
   setTimeout(() => {
